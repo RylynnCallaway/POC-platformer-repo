@@ -1,0 +1,100 @@
+[gd_scene load_steps=14 format=3 uid="uid://hxsvutef5vmb"]
+
+[ext_resource type="Texture2D" uid="uid://qlschyanh41p" path="res://assests/Worm Sprite Sheet - Left.png" id="1_s6o1i"]
+[ext_resource type="PackedScene" uid="uid://c4r3pigy03aeu" path="res://scenes/killzone.tscn" id="2_fb06d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb06d"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lley5"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttset"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdamb"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aodjv"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7fd0"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he5f4"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t70ey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb06d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lley5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttset")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdamb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aodjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7fd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he5f4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sx28"]
+atlas = ExtResource("1_s6o1i")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fnyh2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sx28")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lley5"]
+size = Vector2(8, 22)
+
+[node name="worm" type="Node2D"]
+
+[node name="worm" type="AnimatedSprite2D" parent="."]
+position = Vector2(10, -26)
+scale = Vector2(1.90625, 1.875)
+sprite_frames = SubResource("SpriteFrames_t70ey")
+autoplay = "default"
+frame_progress = 0.696553
+
+[node name="dirt" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, -19)
+scale = Vector2(1.4375, 1.28125)
+sprite_frames = SubResource("SpriteFrames_fnyh2")
+animation = &"idle"
+
+[node name="killzone" parent="." instance=ExtResource("2_fb06d")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
+position = Vector2(11, -16)
+shape = SubResource("RectangleShape2D_lley5")
